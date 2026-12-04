@@ -2,7 +2,7 @@
 
 Cuatro skills para agentes de código, escritas en español y basadas en el formato abierto `SKILL.md`, así que funcionan en **Claude Code, OpenCode, Codex** y cualquier herramienta compatible. Para las que no soportan skills, el canal universal es `AGENTS.md` (ver abajo).
 
-Creado y mantenido por **Carlos García** ([@CARLOSGRCIAGRCIA](https://github.com/CARLOSGRCIAGRCIA)).
+Creado y mantenido por **Carlos García** ([@carlosgarcia-tech](https://github.com/carlosgarcia-tech)).
 
 | Skill | Para qué sirve |
 | --- | --- |
@@ -18,7 +18,7 @@ Se complementan: el *lifecycle* define **cómo** se entrega, el *quality gate* d
 Desde la raíz de este repo, dentro de tu proyecto (o con `global` para todos tus proyectos):
 
 ```bash
-git clone https://github.com/CARLOSGRCIAGRCIA/devcycle.git
+git clone https://github.com/carlosgarcia-tech/devcycle.git
 cd tu-proyecto
 ../devcycle/install.sh <claude|opencode|codex|all> [project|global]
 ```
@@ -77,7 +77,7 @@ Por qué no hay un revisor corriendo todo el tiempo: cada subagente paga su prop
 
 ## Autor
 
-**Carlos García** — [@CARLOSGRCIAGRCIA](https://github.com/CARLOSGRCIAGRCIA)
+**Carlos García** — [@carlosgarcia-tech](https://github.com/carlosgarcia-tech)
 
 ## Licencia
 
