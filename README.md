@@ -13,27 +13,87 @@ Creado y mantenido por **Carlos García** ([@carlosgarcia-tech](https://github.c
 
 Se complementan: el *lifecycle* define **cómo** se entrega, el *quality gate* decide si el código **merece** commitearse, el *token optimizer* abarata el proceso y el *orchestrator* decide **cuándo conviene delegar**.
 
-## Instalación rápida
+## Instalación
 
-Desde la raíz de este repo, dentro de tu proyecto (o con `global` para todos tus proyectos):
+Un solo comando, desde cualquier carpeta. No hace falta clonar el repo.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/carlosgarcia-tech/devcycle/main/install.sh | bash
+```
+
+Sin argumentos se abre un menú interactivo donde eliges herramienta y ámbito.
+
+### Con argumentos
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/carlosgarcia-tech/devcycle/main/install.sh | bash -s -- <herramienta> [ámbito]
+```
+
+| Argumento | Valores | Por defecto |
+|-----------|---------|-------------|
+| `<herramienta>` | `claude`, `opencode`, `codex`, `all` | (menú) |
+| `[ámbito]` | `project` (directorio actual), `global` (tu carpeta personal) | `project` |
+
+### Ejemplos
+
+**Un proyecto específico con OpenCode** (entra primero a la carpeta del proyecto):
+
+```bash
+cd /ruta/a/tu-proyecto
+curl -fsSL https://raw.githubusercontent.com/carlosgarcia-tech/devcycle/main/install.sh | bash -s -- opencode project
+```
+
+O en una sola línea, sin salir de donde estás:
+
+```bash
+(cd /ruta/a/tu-proyecto && curl -fsSL https://raw.githubusercontent.com/carlosgarcia-tech/devcycle/main/install.sh | bash -s -- opencode project)
+```
+
+**Claude Code en el proyecto actual:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/carlosgarcia-tech/devcycle/main/install.sh | bash -s -- claude
+```
+
+**Codex, global (todos tus proyectos):**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/carlosgarcia-tech/devcycle/main/install.sh | bash -s -- codex global
+```
+
+**Todo, global:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/carlosgarcia-tech/devcycle/main/install.sh | bash -s -- all global
+```
+
+### Dónde se instala
+
+| Herramienta | `project` | `global` |
+|-------------|-----------|----------|
+| `claude` | `.claude/skills`, `.claude/agents` | `~/.claude/skills`, `~/.claude/agents` |
+| `opencode` | `.claude/skills`, `.opencode/agents` | `~/.config/opencode/skills`, `~/.config/opencode/agents` |
+| `codex` | `.agents/skills`, `.codex/agents` | `~/.agents/skills`, `~/.codex/agents` |
+
+### Instalación local (clonando el repo)
 
 ```bash
 git clone https://github.com/carlosgarcia-tech/devcycle.git
 cd tu-proyecto
-../devcycle/install.sh <claude|opencode|codex|all> [project|global]
+../devcycle/install.sh opencode project
 ```
 
-El instalador copia las skills y los subagentes a las rutas correctas de cada herramienta:
+### Variables opcionales
 
-| Herramienta | Skills (proyecto / global) | Subagentes (proyecto / global) |
-| --- | --- | --- |
-| Claude Code | `.claude/skills/` · `~/.claude/skills/` | `.claude/agents/` · `~/.claude/agents/` |
-| OpenCode | `.claude/skills/` · `~/.config/opencode/skills/` | `.opencode/agents/` · `~/.config/opencode/agents/` |
-| Codex | `.agents/skills/` · `~/.agents/skills/` | `.codex/agents/` · `~/.codex/agents/` |
+| Variable | Efecto |
+|----------|--------|
+| `DEVCYCLE_BRANCH=<rama>` | Descarga otra rama en modo remoto (por defecto `main`). |
+| `NO_COLOR=1` | Desactiva los colores de la salida. |
 
-Instalación manual: cada skill es una carpeta con un `SKILL.md`; cópiala a la ruta de la tabla. OpenCode también lee `.claude/skills/`.
+### Después de instalar
 
-**Una vez por proyecto**, pega `templates/AGENTS-snippet.md` en `AGENTS.md` (o en `CLAUDE.md` para Claude Code). Es lo que mantiene el ahorro de tokens y las reglas de delegación **siempre activos** sin cargar las skills completas, y lo que le indica a Codex que delegue (Codex solo lanza subagentes si se le pide).
+1. Una vez por proyecto, pega `templates/AGENTS-snippet.md` en tu `AGENTS.md` (o `CLAUDE.md`).
+2. En Codex, reinicia la herramienta para que detecte skills y agentes nuevos.
 
 ## Subagentes incluidos (`templates/subagents/`)
 
