@@ -10,8 +10,8 @@ Hay cuatro capas, de la más barata a la más cara. Casi todo el trabajo se resu
 
 | Capa | Qué es | Cuándo corre | Costo |
 |---|---|---|---|
-| **1. Siempre activo** | `AGENTS-snippet.md` pegado en `AGENTS.md` / `CLAUDE.md` | En cada tarea, sin que hagas nada | Muy bajo (~12 líneas) |
-| **2. Skills** | Las 4 skills `carlos-*` | Se cargan solas por su descripción, o las invocas tú | Medio (se carga el `SKILL.md` al activarse) |
+| **1. Siempre activo** | `AGENTS-snippet.md` pegado en `AGENTS.md` / `CLAUDE.md` | En cada tarea, sin que hagas nada | Muy bajo (~17 líneas) |
+| **2. Skills** | Las 5 skills `carlos-*` | Se cargan solas por su descripción, o las invocas tú | Medio (se carga el `SKILL.md` al activarse) |
 | **3. Subagentes** | `carlos-explorer`, `carlos-architect`, `carlos-risk-reviewer` | Solo en momentos puntuales (sección 4) | Alto: cada uno paga su propio contexto |
 | **4. CI** | `quality.yml` en GitHub Actions | En cada PR | Cero tokens |
 
@@ -32,7 +32,7 @@ cd tu-proyecto
 
 **Opcional pero recomendado:** copiar `templates/github-workflows/quality.yml` a `.github/workflows/`. Es tu revisión constante a costo cero.
 
-**Comprobar** que todo cargó: pregunta «¿qué skills tienes disponibles?». Deben aparecer las cuatro. En Codex reinicia la herramienta si no aparecen.
+**Comprobar** que todo cargó: pregunta «¿qué skills tienes disponibles?». Deben aparecer las cinco. En Codex reinicia la herramienta si no aparecen.
 
 ---
 
@@ -44,6 +44,7 @@ cd tu-proyecto
 |---|---|---|
 | `carlos-clean-software-lifecycle` | **¿Cómo se entrega esto?** Rama, código limpio, seguridad, commits, versión, PR, merge | Pides crear, cambiar, corregir, commitear o mergear código (casi siempre) |
 | `carlos-code-quality-gate` | **¿Este código merece commitearse?** Un test por funcionalidad, sin duplicación ni espagueti | La carga el lifecycle; actúa antes de cada commit y PR |
+| `carlos-engineering-judgment` | **¿Es buena idea?** Veredicto, porqué y propuesta replanteada | Propones o pides una decisión técnica |
 | `carlos-token-optimizer` | **¿Cómo gasto menos sin perder calidad?** | Tareas largas, repos grandes, o cuando mencionas tokens/costo |
 | `carlos-subagent-orchestrator` | **¿Conviene delegar esto a un subagente?** | Pides subagentes/paralelo, o la tarea implica explorar, diseñar o revisar a fondo |
 

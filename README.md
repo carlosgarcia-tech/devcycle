@@ -1,6 +1,6 @@
 # devcycle
 
-Cuatro skills para agentes de código, escritas en español y basadas en el formato abierto `SKILL.md`, así que funcionan en **Claude Code, OpenCode, Codex** y cualquier herramienta compatible. Para las que no soportan skills, el canal universal es `AGENTS.md` (ver abajo).
+Cinco skills para agentes de código, escritas en español y basadas en el formato abierto `SKILL.md`, así que funcionan en **Claude Code, OpenCode, Codex** y cualquier herramienta compatible. Para las que no soportan skills, el canal universal es `AGENTS.md` (ver abajo).
 
 Creado y mantenido por **Carlos García** ([@carlosgarcia-tech](https://github.com/carlosgarcia-tech)).
 
@@ -8,10 +8,11 @@ Creado y mantenido por **Carlos García** ([@carlosgarcia-tech](https://github.c
 | --- | --- |
 | [`carlos-clean-software-lifecycle`](skills/carlos-clean-software-lifecycle) | Ciclo de vida completo: requisitos, arquitectura, código limpio, seguridad, pruebas, commits atómicos, versionado y GitHub Flow (rama + PR siempre; merge solo con tu confirmación). |
 | [`carlos-code-quality-gate`](skills/carlos-code-quality-gate) | Compuerta de calidad: un test por funcionalidad, sin código repetido ni espagueti, y bloquea el commit si no se cumple. |
+| [`carlos-engineering-judgment`](skills/carlos-engineering-judgment) | Criterio de ingeniero: cuestiona malas decisiones, explica el porqué y replantea la propuesta, con profundidad según el riesgo. |
 | [`carlos-token-optimizer`](skills/carlos-token-optimizer) | Reduce el consumo de tokens sin recortar verificación (lectura selectiva, salida filtrada, sesiones cortas con handoff). Incluye `scripts/run_quiet.sh`. |
 | [`carlos-subagent-orchestrator`](skills/carlos-subagent-orchestrator) | Cuándo y cómo delegar a subagentes sin gastar de más: roles acotados, contrato de delegación y reglas de paralelismo. Funciona también en herramientas sin subagentes (modo en línea). |
 
-Se complementan: el *lifecycle* define **cómo** se entrega, el *quality gate* decide si el código **merece** commitearse, el *token optimizer* abarata el proceso y el *orchestrator* decide **cuándo conviene delegar**.
+Se complementan: el *engineering judgment* decide **si conviene hacerlo**, el *lifecycle* define **cómo** se entrega, el *quality gate* decide si el código **merece** commitearse, el *token optimizer* abarata el proceso y el *orchestrator* decide **cuándo conviene delegar**.
 
 ## Instalación
 
@@ -113,18 +114,18 @@ Una versión por herramienta, mismo contenido: `claude/*.md`, `opencode/*.md`, `
 
 | Plantilla | Destino | Para qué |
 | --- | --- | --- |
-| `AGENTS-snippet.md` | `AGENTS.md` / `CLAUDE.md` | Ahorro de tokens y delegación **siempre activos** con pocas líneas. |
+| `AGENTS-snippet.md` | `AGENTS.md` / `CLAUDE.md` | Ahorro de tokens, criterio y delegación **siempre activos** con pocas líneas. |
 | `github-workflows/quality.yml` | `.github/workflows/` | Tests, `npm audit` y escáner de secretos en cada PR. Cero tokens: la mejor revisión «constante» por costo. |
 
 Por qué no hay un revisor corriendo todo el tiempo: cada subagente paga su propio contexto, así que revisar en bucle multiplica el gasto y rinde menos que un hook o CI determinista.
 
 ## Skills compañeras
 
-`carlos-clean-software-lifecycle` carga también `carlos-code-quality-gate`; el gate carga el lifecycle solo al commitear o abrir PR. `carlos-token-optimizer` y `carlos-subagent-orchestrator` no se encadenan: sus reglas esenciales viven en el snippet de `AGENTS.md`.
+`carlos-clean-software-lifecycle` carga también `carlos-code-quality-gate`; el gate carga el lifecycle solo al commitear o abrir PR. `carlos-engineering-judgment`, `carlos-token-optimizer` y `carlos-subagent-orchestrator` no se encadenan: sus reglas esenciales viven en el snippet de `AGENTS.md`.
 
 ## Verificar
 
-1. Abre tu herramienta y pregunta: «¿qué skills tienes disponibles?». Deben aparecer las cuatro.
+1. Abre tu herramienta y pregunta: «¿qué skills tienes disponibles?». Deben aparecer las cinco.
 2. Pide: «usa carlos-explorer para mapear este repo». Debe lanzar el subagente y devolver ≤40 líneas (en Codex, el nombre explícito es necesario).
 3. Pide una tarea de código real. Debe crear una rama, exigir un test y no mergear sin tu confirmación.
 4. Prueba el script: `bash skills/carlos-token-optimizer/scripts/run_quiet.sh /tmp/t.log npm test`.
