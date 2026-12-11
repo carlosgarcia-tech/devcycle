@@ -1,0 +1,36 @@
+name: Syntax check
+
+# Revisión determinista de sintaxis/compilación/lint en cada PR.
+# Archivo independiente: no hace falta tocar quality.yml.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Si el proyecto tiene Cargo.toml, instala el toolchain con fmt y clippy.
+      - name: Rust toolchain
+        if: hashFiles('**/Cargo.toml') != ''
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache de cargo
+        if: hashFiles('**/Cargo.toml') != ''
+        uses: Swatinem/rust-cache@v2
+
+      - name: ShellCheck
+        run: sudo apt-get install -y shellcheck
+
+      - name: Revisar sintaxis
+        run: bash skills/carlos-code-quality-gate/scripts/check_syntax.sh .
+        env:
+          # Si falta una herramienta, falla en vez de omitirla en silencio.
+          # Quita esta línea si no usas ruff/eslint y no quieres instalarlos.
+          CHECK_STRICT: "0"
